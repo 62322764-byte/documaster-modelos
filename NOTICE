@@ -1,1 +1,16 @@
-Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+Qwen2.5-1.5B-Instruct and Qwen2.5-0.5B-Instruct
+Copyright 2024 Alibaba Cloud
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+The model files distributed in the Releases of this repository are the
+on-device (LiteRT / MediaPipe ".task") conversions published by the
+litert-community organisation on Hugging Face, redistributed here unmodified:
+
+  https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct
+  https://huggingface.co/litert-community/Qwen2.5-0.5B-Instruct
+
+Original models by the Qwen team, Alibaba Cloud:
+
+  https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+  https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct

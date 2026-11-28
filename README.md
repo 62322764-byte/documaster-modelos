@@ -1,33 +1,41 @@
 # Modelos de DocuMaster
 
-Este repositorio solo guarda, en **Releases**, el modelo de lenguaje que la app DocuMaster puede
-descargar para usar su asistente **sin conexión**. No contiene código de la app.
+Este repositorio solo guarda, en **Releases**, los modelos de lenguaje que la app DocuMaster puede
+descargar para que su asistente funcione **sin conexión**, dentro del teléfono. No contiene código
+de la app.
 
-## Qué modelo es
+## Qué modelos son
 
-- **Gemma 3 1B** de Google, en la versión para teléfonos publicada por Google AI Edge
-  (`gemma3-1b-it-int4.task`, unos 530 MB), tomada de
-  <https://huggingface.co/litert-community/Gemma3-1B-IT>.
-- El archivo se distribuye **sin modificar**.
+Los **Qwen2.5 Instruct** de Alibaba Cloud, en la versión para teléfonos (formato `.task`) publicada
+por [litert-community](https://huggingface.co/litert-community) en Hugging Face. Se distribuyen
+**sin modificar**.
 
-## Licencia y condiciones de uso
+| Modelo | Archivo | Tamaño | Para qué teléfonos |
+| --- | --- | --- | --- |
+| Qwen2.5 1.5B | `Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.task` | 1,5 GB | 6 GB de RAM o más |
+| Qwen2.5 0.5B | `Qwen2.5-0.5B-Instruct_multi-prefill-seq_q8_ekv1280.task` | 521 MB | de 3 a 5 GB de RAM |
 
-Gemma no es de DocuMaster: es de Google y se distribuye bajo las **Gemma Terms of Use**.
+Huellas SHA-256, las mismas que publica Hugging Face y que la app comprueba al terminar la descarga:
 
-> Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+```
+82968d0a6c3872cf016fdbcfc591571605f4c7fd2b0f64d2533df502cc6596b3  Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.task
+e608953f169aeb1bd7b9155fec2559825e08453fc209b84eda3a781ed0452fd2  Qwen2.5-0.5B-Instruct_multi-prefill-seq_q8_ekv1280.task
+```
 
-Al descargar o usar el modelo aceptas esas condiciones, incluidas las **restricciones de uso** de su
-sección 3.2 y la **Gemma Prohibited Use Policy**. En este repositorio tienes una copia de ambos textos:
+## Licencia
 
-- [`GEMMA_TERMS_OF_USE.txt`](GEMMA_TERMS_OF_USE.txt)
-- [`GEMMA_PROHIBITED_USE_POLICY.txt`](GEMMA_PROHIBITED_USE_POLICY.txt)
-- [`NOTICE`](NOTICE)
+Los modelos son de Alibaba Cloud y se distribuyen bajo la **licencia Apache 2.0**
+([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Los mismos dos archivos acompañan a cada Release.
 
-Los mismos archivos acompañan a cada descarga en Releases.
+## Cómo se publican
+
+El flujo [`publicar-modelos`](.github/workflows/publicar-modelos.yml) descarga los archivos de
+Hugging Face (de una revisión fija), comprueba su huella SHA-256 y los adjunta al Release. Nadie
+los sube a mano.
 
 ## English summary
 
-This repository only hosts, as release assets, the unmodified Gemma 3 1B on-device model that the
-DocuMaster Android app can download for offline use. Gemma is provided by Google under and subject
-to the Gemma Terms of Use (gemma.ai/resources/terms), including the use restrictions in Section 3.2
-and the Gemma Prohibited Use Policy; copies of both are included here and with every release.
+This repository only hosts, as release assets, the unmodified on-device (`.task`) conversions of
+Qwen2.5-1.5B-Instruct and Qwen2.5-0.5B-Instruct (Copyright 2024 Alibaba Cloud, Apache License 2.0)
+published by litert-community on Hugging Face. The DocuMaster Android app downloads one of them, on
+request, to run its assistant offline. See `LICENSE` and `NOTICE`.

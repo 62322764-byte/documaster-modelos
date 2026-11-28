@@ -1,0 +1,46 @@
+# Copia los modelos Qwen2.5 de Hugging Face (litert-community) a un Release de este repositorio,
+# sin modificarlos, después de comprobar su huella SHA-256. Se lanza a mano.
+name: publicar-modelos
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Etiqueta del Release
+        default: qwen2.5-v1
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar de Hugging Face y comprobar la huella
+        run: |
+          set -euo pipefail
+          mkdir modelos
+          descargar() { # repositorio, revisión, archivo, sha256
+            curl --fail --location --silent --show-error --retry 5 --retry-delay 10 \
+              --output "modelos/$3" "https://huggingface.co/litert-community/$1/resolve/$2/$3"
+            echo "$4  modelos/$3" | sha256sum --check
+          }
+          descargar Qwen2.5-1.5B-Instruct 60257f9f1d Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.task \
+            82968d0a6c3872cf016fdbcfc591571605f4c7fd2b0f64d2533df502cc6596b3
+          descargar Qwen2.5-0.5B-Instruct 49bfd323c2 Qwen2.5-0.5B-Instruct_multi-prefill-seq_q8_ekv1280.task \
+            e608953f169aeb1bd7b9155fec2559825e08453fc209b84eda3a781ed0452fd2
+          ls -l modelos
+
+      - name: Crear el Release y adjuntar los archivos
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Qwen2.5 Instruct para DocuMaster" --notes \
+              "Modelos Qwen2.5-1.5B-Instruct y Qwen2.5-0.5B-Instruct (Copyright 2024 Alibaba Cloud, licencia Apache 2.0), en la versión para teléfonos publicada por litert-community en Hugging Face, sin modificar. La licencia (LICENSE) y el aviso (NOTICE) van adjuntos."
+          fi
+          gh release upload "$TAG" modelos/*.task LICENSE NOTICE --clobber
